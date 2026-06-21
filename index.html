@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>어린이집 보육 일지 작성 도우미</title>
+  
+  <!-- Google Fonts: 나눔고딕, 고운돋움 로드 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Gothic:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons (로컬 파일 로드) -->
+  <script src="lucide.js"></script>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- React & React DOM UMD (로컬 파일 로드) -->
+  <script src="react.js"></script>
+  <script src="react-dom.js"></script>
+</head>
+<body>
+  <!-- 글로벌 자바스크립트 에러 모니터링 경고 스크립트 -->
+  <script>
+    window.onerror = function(message, source, lineno, colno, error) {
+      var stack = error && error.stack ? error.stack : '';
+      var cleanSource = source ? source.split('/').pop() : '알수없음';
+      alert(
+        "🚨 [런타임 오류 감지]\n\n" +
+        "메시지: " + message + "\n" +
+        "발생 위치: " + cleanSource + " (라인: " + lineno + ", 열: " + colno + ")\n\n" +
+        "상세 스택:\n" + stack
+      );
+      return false;
+    };
+    window.addEventListener('unhandledrejection', function(event) {
+      alert("🚨 [비동기 프로미스 오류 감지]\n\n이유: " + (event.reason ? event.reason.message || event.reason : event.reason));
+    });
+  </script>
+
+  <div id="root"></div>
+
+  <!-- React 글로벌 숏컷 선언 -->
+  <script>
+    window.h = React.createElement;
+    window.Fragment = React.Fragment;
+  </script>
+
+  <!-- JS Scripts: 로직 및 데이터베이스 -->
+  <script src="src/db/db.js"></script>
+  <script src="src/services/ai.js"></script>
+  
+  <!-- JS Scripts: React 컴포넌트 -->
+  <script src="src/components/Layout.js"></script>
+  <script src="src/components/Children.js"></script>
+  <script src="src/components/Dashboard.js"></script>
+  <script src="src/components/History.js"></script>
+  <script src="src/components/Settings.js"></script>
+  
+  <!-- Main App 실행 -->
+  <script src="app.js"></script>
+</body>
+</html>
